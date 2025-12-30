@@ -1,0 +1,2760 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة QDU للاختبار التفاعلي</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .app-container {
+            min-height: 100%;
+            width: 100%;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        .app-container.light-mode {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #2c3e50;
+        }
+
+        .app-container.dark-mode {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #e0e0e0;
+        }
+
+        .top-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            display: flex;
+            gap: 10px;
+        }
+
+        .control-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .light-mode .control-btn {
+            background: white;
+            color: #4a90e2;
+        }
+
+        .dark-mode .control-btn {
+            background: #2c3e50;
+            color: #f39c12;
+        }
+
+        .control-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .platform-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .subject-name {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 5px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: inline-block;
+            color: #2c3e50;
+        }
+
+        .student-credit {
+            font-size: 0.95rem;
+            margin-top: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            font-weight: 600;
+        }
+
+        .content-wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .lecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .lecture-card:last-child {
+            grid-column: 1 / -1;
+            max-width: 400px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .lecture-card {
+            padding: 30px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-mode .lecture-card {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .lecture-card {
+            background: #2c3e50;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .lecture-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+
+        .lecture-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+
+        .lecture-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            opacity: 0.7;
+            margin-bottom: 8px;
+        }
+
+        .lecture-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 25px;
+        }
+
+        .light-mode .quiz-container {
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .quiz-container {
+            background: #2c3e50;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .quiz-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(0,0,0,0.1);
+        }
+
+        .quiz-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+
+        .light-mode .progress-bar {
+            background: #e0e0e0;
+        }
+
+        .dark-mode .progress-bar {
+            background: #1a1a2e;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.5s;
+        }
+
+        .question-section {
+            margin: 30px 0;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .question-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .question-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        .translate-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            flex-shrink: 0;
+        }
+
+        .translate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .translation {
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            direction: rtl;
+            text-align: right;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .light-mode .translation {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            color: #1e40af;
+            border: 2px solid #3b82f6;
+        }
+
+        .dark-mode .translation {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            color: #dbeafe;
+            border: 2px solid #60a5fa;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .option-btn {
+            font-family: 'Poppins', sans-serif;
+            padding: 18px 25px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 1.05rem;
+            transition: all 0.3s;
+            text-align: left;
+            font-weight: 500;
+        }
+
+        .light-mode .option-btn {
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+
+        .dark-mode .option-btn {
+            background: #1a1a2e;
+            color: #e0e0e0;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            transform: translateX(5px);
+            border-color: #667eea;
+        }
+
+        .option-btn.correct {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+            color: white;
+            border-color: #10b981;
+            animation: successPulse 0.5s ease-out;
+            box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+        }
+
+        .option-btn.incorrect {
+            background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);
+            color: white;
+            border-color: #ef4444;
+            animation: shake 0.5s ease-out;
+        }
+
+        @keyframes successPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 rgba(16, 185, 129, 0.6);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 0 30px rgba(16, 185, 129, 0.8);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 25px rgba(16, 185, 129, 0.6);
+            }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-8px); }
+            20%, 40%, 60%, 80% { transform: translateX(8px); }
+        }
+
+        .option-btn:disabled {
+            cursor: not-allowed;
+        }
+
+        .feedback-box {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 15px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            direction: rtl;
+            text-align: right;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .feedback-box.error {
+            animation: slideDown 0.5s ease-out;
+        }
+
+        .light-mode .feedback-box.error {
+            color: #92400e;
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border: 2px solid #f59e0b;
+        }
+
+        .dark-mode .feedback-box.error {
+            color: #fef3c7;
+            background: linear-gradient(135deg, #78350f 0%, #92400e 100%);
+            border: 2px solid #fbbf24;
+        }
+
+        .next-btn {
+            margin-top: 25px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .next-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .results-container {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .results-chart-wrapper {
+            max-width: 300px;
+            margin: 30px auto;
+            position: relative;
+        }
+
+        .circular-progress {
+            transform: rotate(-90deg);
+            width: 100%;
+            height: auto;
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke-width: 15;
+        }
+
+        .light-mode .progress-ring-bg {
+            stroke: #e0e0e0;
+        }
+
+        .dark-mode .progress-ring-bg {
+            stroke: #1a1a2e;
+        }
+
+        .progress-ring {
+            fill: none;
+            stroke-width: 15;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 2s ease-out;
+        }
+
+        .progress-ring.fail {
+            stroke: url(#failGradient);
+        }
+
+        .progress-ring.pass {
+            stroke: url(#passGradient);
+        }
+
+        .progress-ring.excellent {
+            stroke: url(#excellentGradient);
+            filter: drop-shadow(0 0 10px rgba(246, 211, 101, 0.6));
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(246, 211, 101, 0.6));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(246, 211, 101, 0.9));
+            }
+        }
+
+        .results-center-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .results-score {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin: 0;
+            line-height: 1;
+        }
+
+        .results-score.fail {
+            color: #eb3349;
+        }
+
+        .results-score.pass {
+            color: #00b09b;
+        }
+
+        .results-score.excellent {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: scoreCount 2s ease-out;
+        }
+
+        @keyframes scoreCount {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .results-label {
+            font-size: 0.95rem;
+            opacity: 0.7;
+            margin-top: 8px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .performance-badge {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin: 20px 0;
+            font-family: 'Tajawal', sans-serif;
+            animation: badgeBounce 0.6s ease-out;
+        }
+
+        @keyframes badgeBounce {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .badge-fail {
+            background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(235, 51, 73, 0.4);
+        }
+
+        .badge-pass {
+            background: linear-gradient(135deg, #00b09b 0%, #96c93d 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(0, 176, 155, 0.4);
+        }
+
+        .badge-excellent {
+            background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);
+            color: white;
+            box-shadow: 0 5px 20px rgba(246, 211, 101, 0.5);
+            animation: badgeBounce 0.6s ease-out, shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0%, 100% {
+                box-shadow: 0 5px 20px rgba(246, 211, 101, 0.5);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(246, 211, 101, 0.8);
+            }
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px auto;
+            max-width: 650px;
+        }
+
+        .stat-card {
+            padding: 25px 20px;
+            border-radius: 18px;
+            text-align: center;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .light-mode .stat-card {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .dark-mode .stat-card {
+            background: #1a1a2e;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .stat-card.correct-card {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+            border: 2px solid #10b981;
+        }
+
+        .dark-mode .stat-card.correct-card {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            border: 2px solid #34d399;
+        }
+
+        .stat-card.wrong-card {
+            background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+            border: 2px solid #ef4444;
+        }
+
+        .dark-mode .stat-card.wrong-card {
+            background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 100%);
+            border: 2px solid #f87171;
+        }
+
+        .stat-card.total-card {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+            border: 2px solid #3b82f6;
+        }
+
+        .dark-mode .stat-card.total-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+            border: 2px solid #60a5fa;
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: inline-block;
+            animation: iconPop 0.5s ease-out;
+        }
+
+        @keyframes iconPop {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .stat-value {
+            font-size: 3rem;
+            font-weight: 900;
+            margin: 10px 0;
+            line-height: 1;
+            animation: countUp 1.5s ease-out;
+        }
+
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .stat-card.correct-card .stat-value {
+            color: #059669;
+        }
+
+        .dark-mode .stat-card.correct-card .stat-value {
+            color: #34d399;
+        }
+
+        .stat-card.wrong-card .stat-value {
+            color: #dc2626;
+        }
+
+        .dark-mode .stat-card.wrong-card .stat-value {
+            color: #f87171;
+        }
+
+        .stat-card.total-card .stat-value {
+            color: #2563eb;
+        }
+
+        .dark-mode .stat-card.total-card .stat-value {
+            color: #60a5fa;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .stat-card.correct-card .stat-label {
+            color: #047857;
+        }
+
+        .dark-mode .stat-card.correct-card .stat-label {
+            color: #a7f3d0;
+        }
+
+        .stat-card.wrong-card .stat-label {
+            color: #b91c1c;
+        }
+
+        .dark-mode .stat-card.wrong-card .stat-label {
+            color: #fecaca;
+        }
+
+        .stat-card.total-card .stat-label {
+            color: #1d4ed8;
+        }
+
+        .dark-mode .stat-card.total-card .stat-label {
+            color: #bfdbfe;
+        }
+
+        .results-message {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin: 25px 0;
+            font-family: 'Tajawal', sans-serif;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 35px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .primary-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .secondary-btn {
+            background: transparent;
+            border: 2px solid #667eea;
+        }
+
+        .light-mode .secondary-btn {
+            color: #667eea;
+        }
+
+        .dark-mode .secondary-btn {
+            color: #a78bfa;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .review-section {
+            margin-top: 40px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .review-question {
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .light-mode .review-question {
+            background: #f8f9fa;
+        }
+
+        .dark-mode .review-question {
+            background: #1a1a2e;
+        }
+
+        .review-question-text {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .review-answer {
+            font-family: 'Poppins', sans-serif;
+            margin: 8px 0;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .review-answer.user {
+            background: rgba(235, 51, 73, 0.15);
+            color: #eb3349;
+        }
+
+        .review-answer.correct {
+            background: rgba(0, 176, 155, 0.15);
+            color: #00b09b;
+        }
+
+        .confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        @media (max-width: 1024px) {
+            .content-wrapper {
+                padding: 15px;
+            }
+
+            .lecture-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 30px 15px 20px;
+            }
+
+            .platform-title {
+                font-size: 1.6rem;
+                padding: 15px 20px;
+            }
+
+            .subject-name {
+                font-size: 1rem;
+                padding: 12px 20px;
+            }
+
+            .student-credit {
+                font-size: 0.85rem;
+                padding: 10px 20px;
+            }
+
+            .top-controls {
+                top: 10px;
+                left: 10px;
+                gap: 8px;
+            }
+
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+
+            .lecture-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                margin-top: 20px;
+            }
+
+            .lecture-card {
+                padding: 25px 20px;
+            }
+
+            .lecture-card:last-child {
+                max-width: 100%;
+            }
+
+            .lecture-icon {
+                font-size: 3rem;
+            }
+
+            .lecture-title {
+                font-size: 1rem;
+            }
+
+            .quiz-container {
+                padding: 20px 15px;
+                border-radius: 20px;
+            }
+
+            .quiz-title {
+                font-size: 1.4rem;
+            }
+
+            .question-header {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .question-text {
+                font-size: 1rem;
+            }
+
+            .translate-btn {
+                align-self: flex-start;
+                padding: 10px 18px;
+                font-size: 0.95rem;
+            }
+
+            .translation {
+                font-size: 0.95rem;
+                padding: 12px;
+            }
+
+            .option-btn {
+                padding: 15px 18px;
+                font-size: 0.95rem;
+            }
+
+            .feedback-box {
+                padding: 15px;
+                font-size: 0.95rem;
+            }
+
+            .next-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+                width: 100%;
+            }
+
+            .results-container {
+                padding: 30px 15px;
+            }
+
+            .results-container h2 {
+                font-size: 1.6rem;
+            }
+
+            .results-chart-wrapper {
+                max-width: 250px;
+            }
+
+            .results-score {
+                font-size: 2.5rem;
+            }
+
+            .results-label {
+                font-size: 0.85rem;
+            }
+
+            .performance-badge {
+                padding: 10px 25px;
+                font-size: 1.05rem;
+            }
+
+            .results-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .stat-card {
+                padding: 20px 15px;
+            }
+
+            .stat-icon {
+                font-size: 2rem;
+            }
+
+            .stat-value {
+                font-size: 2.2rem;
+            }
+
+            .stat-label {
+                font-size: 0.9rem;
+            }
+
+            .results-message {
+                font-size: 1.1rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .action-btn {
+                width: 100%;
+                padding: 12px 25px;
+            }
+
+            .review-question {
+                padding: 18px;
+            }
+
+            .review-question-text {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .platform-title {
+                font-size: 1.4rem;
+                padding: 12px 15px;
+            }
+
+            .subject-name {
+                font-size: 0.9rem;
+                padding: 10px 15px;
+            }
+
+            .student-credit {
+                font-size: 0.8rem;
+                padding: 8px 15px;
+            }
+
+            .lecture-card {
+                padding: 20px 15px;
+            }
+
+            .lecture-icon {
+                font-size: 2.5rem;
+                margin-bottom: 10px;
+            }
+
+            .lecture-number {
+                font-size: 0.85rem;
+            }
+
+            .lecture-title {
+                font-size: 0.95rem;
+            }
+
+            .quiz-container {
+                padding: 15px 12px;
+            }
+
+            .quiz-title {
+                font-size: 1.2rem;
+            }
+
+            .question-text {
+                font-size: 0.95rem;
+            }
+
+            .option-btn {
+                padding: 12px 15px;
+                font-size: 0.9rem;
+            }
+
+            .results-chart-wrapper {
+                max-width: 200px;
+            }
+
+            .results-score {
+                font-size: 2rem;
+            }
+
+            .stat-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .lecture-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .lecture-card:last-child {
+                grid-column: span 2;
+                max-width: 350px;
+            }
+
+            .results-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="app-container light-mode" id="app">
+   <div class="top-controls"><button class="control-btn" id="themeToggle" title="تبديل الوضع">☀️</button> <button class="control-btn" id="fullscreenToggle" title="ملء الشاشة">⛶</button>
+   </div>
+   <div class="header">
+    <h1 class="platform-title" id="platformTitle">منصة QDU للاختبار التفاعلي</h1>
+    <p class="subject-name" id="subjectName">مادة الحاسوب</p>
+    <p class="student-credit">إعداد الطالب: <span id="studentName">مقتدى الكناني</span></p>
+   </div>
+   <div class="content-wrapper">
+    <div id="lectureSelection">
+     <div class="lecture-grid" id="lectureGrid"></div>
+    </div>
+    <div id="quizSection" class="hidden">
+     <div class="quiz-container">
+      <div class="quiz-header">
+       <h2 class="quiz-title" id="quizTitle"></h2>
+       <div class="progress-bar">
+        <div class="progress-fill" id="progressBar"></div>
+       </div>
+       <p style="margin-top: 10px; font-size: 1rem;" id="questionCounter"></p>
+      </div>
+      <div class="question-section" id="questionSection"></div>
+     </div>
+    </div>
+    <div id="resultsSection" class="hidden">
+     <div class="quiz-container">
+      <div class="results-container">
+       <h2 style="font-size: 2rem; margin-bottom: 15px; font-family: 'Tajawal', sans-serif;">النتيجة النهائية</h2>
+       <div class="results-chart-wrapper">
+        <svg viewbox="0 0 200 200" class="circular-progress"><defs>
+          <lineargradient id="failGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#eb3349;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#f45c43;stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="passGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#00b09b;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#96c93d;stop-opacity:1" />
+          </lineargradient>
+          <lineargradient id="excellentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+           <stop offset="0%" style="stop-color:#f6d365;stop-opacity:1" />
+           <stop offset="100%" style="stop-color:#fda085;stop-opacity:1" />
+          </lineargradient>
+         </defs> <circle class="progress-ring-bg" cx="100" cy="100" r="85"></circle> <circle class="progress-ring" id="progressRing" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="534"></circle>
+        </svg>
+        <div class="results-center-content">
+         <div class="results-score" id="finalScore">
+          0%
+         </div>
+         <div class="results-label">
+          النسبة المئوية
+         </div>
+        </div>
+       </div>
+       <div class="performance-badge" id="performanceBadge"></div>
+       <div class="results-stats">
+        <div class="stat-card correct-card">
+         <div class="stat-icon">
+          ✅
+         </div>
+         <div class="stat-value" id="correctAnswers">
+          0
+         </div>
+         <div class="stat-label">
+          إجابات صحيحة
+         </div>
+        </div>
+        <div class="stat-card wrong-card">
+         <div class="stat-icon">
+          ❌
+         </div>
+         <div class="stat-value" id="wrongAnswers">
+          0
+         </div>
+         <div class="stat-label">
+          إجابات خاطئة
+         </div>
+        </div>
+        <div class="stat-card total-card">
+         <div class="stat-icon">
+          📊
+         </div>
+         <div class="stat-value" id="totalQuestions">
+          0
+         </div>
+         <div class="stat-label">
+          مجموع الأسئلة
+         </div>
+        </div>
+       </div>
+       <p class="results-message" id="resultsMessage"></p>
+       <div class="action-buttons"><button class="action-btn primary-btn" id="reviewBtn">مراجعة الاختبار</button> <button class="action-btn secondary-btn" id="backToLectures">العودة للمحاضرات</button>
+       </div>
+       <div id="reviewContainer" class="hidden review-section"></div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            platform_title: "منصة QDU للاختبار التفاعلي",
+            subject_name: "مادة الحاسوب",
+            student_name: "مقتدى الكناني"
+        };
+
+        const lectures = [
+            {
+                id: 6,
+                title: "Artificial intelligence (AI)",
+                icon: "🤖",
+                questions: [
+    {
+        question: "AI stands for:",
+        translation: "مصطلح AI هو اختصار لـ:",
+        options: ["Advanced Integration", "Artificial Intelligence", "Automated Information", "Augmented Intelligence"],
+        correct: 1,
+        explanation: "يرمز للذكاء الاصطناعي (Artificial Intelligence)."
+    },
+    {
+        question: "AI refers to the simulation of human intelligence by:",
+        translation: "الذكاء الاصطناعي يشير لمحاكاة ذكاء البشر عن طريق:",
+        options: ["Hardware only", "Manual labor", "Software-coded heuristics", "Physical strength"],
+        correct: 2,
+        explanation: "يتم من خلال برمجيات وقواعد ذكية مبرمجة برمجياً."
+    },
+    {
+        question: "Which type of AI is designed for specific tasks?",
+        translation: "يا نوع من الـ AI مصمم لمهام محددة ومعينة؟",
+        options: ["General AI", "Super AI", "Narrow AI", "Natural AI"],
+        correct: 2,
+        explanation: "الذكاء الاصطناعي الضيق (Narrow AI) يتخصص بشغلة وحدة بس."
+    },
+    {
+        question: "Siri and Alexa are examples of:",
+        translation: "سيري وأليكسا يعتبرون أمثلة على:",
+        options: ["Strong AI", "Super AI", "Weak AI", "General AI"],
+        correct: 2,
+        explanation: "يعتبرون ذكاء ضعيف (Weak AI) لأن مهاراتهم محدودة بمهام معينة."
+    },
+    {
+        question: "Which AI has human-like cognitive abilities?",
+        translation: "يا نوع يمتلك قدرات إدراكية وعقلية تشبه البشر؟",
+        options: ["Narrow AI", "General AI", "Limited AI", "Basic AI"],
+        correct: 1,
+        explanation: "الذكاء الاصطناعي العام (General AI) هو اللي يفكر مثلنا."
+    },
+    {
+        question: "Super AI is currently considered:",
+        translation: "الذكاء الفائق (Super AI) حالياً يعتبر:",
+        options: ["A reality", "A theoretical form", "An outdated concept", "A simple program"],
+        correct: 1,
+        explanation: "لحد الآن مجرد نظرية وما موجود بالواقع."
+    },
+    {
+        question: "Which AI surpasses human intelligence in all aspects?",
+        translation: "يا نوع يتفوق على ذكاء البشر بكل الجوانب؟",
+        options: ["Super AI", "Narrow AI", "Weak AI", "Expert systems"],
+        correct: 0,
+        explanation: "الذكاء الفائق يتجاوز قدرة العقل البشري."
+    },
+    {
+        question: "AI systems rely on algorithms, data, and:",
+        translation: "أنظمة الـ AI تعتمد على الخوارزميات، البيانات، و:",
+        options: ["Paper records", "Computational power", "Human emotions", "Manual updates"],
+        correct: 1,
+        explanation: "تحتاج قوة معالجة حاسوبية ضخمة (Computational power)."
+    },
+    {
+        question: "Another name for Narrow AI is:",
+        translation: "اسم ثاني للذكاء الاصطناعي الضيق (Narrow AI) هو:",
+        options: ["Strong AI", "Weak AI", "Total AI", "Deep AI"],
+        correct: 1,
+        explanation: "يسمى أيضاً بالذكاء الضعيف (Weak AI)."
+    },
+    {
+        question: "Artificial Intelligence (AI) primarily refers to?",
+        translation: "الذكاء الاصطناعي يشير بشكل أساسي لـ:",
+        options: ["Hardware components", "Simulation of human intelligence in machines", "Manual data entry", "Mechanical engineering"],
+        correct: 1,
+        explanation: "محاكاة ذكاء الإنسان داخل الآلات."
+    },
+    
+    {
+        question: "Who proposed the Turing Test?",
+        translation: "منو اللي اقترح اختبار تورينج؟",
+        options: ["John McCarthy", "Alan Turing", "Marvin Minsky", "ELIZA"],
+        correct: 1,
+        explanation: "العالم آلان تورينج (Alan Turing)."
+    },
+    {
+        question: "In which decade was the Turing Test proposed?",
+        translation: "يا عقد (فترة) تم اقتراح اختبار تورينج بيها؟",
+        options: ["1940s", "1950s", "1960s", "1970s"],
+        correct: 1,
+        explanation: "بالخمسينات (1950s)."
+    },
+    {
+        question: "Where was the term 'Artificial Intelligence' coined?",
+        translation: "وين انصاغ مصطلح 'الذكاء الاصطناعي' لأول مرة؟",
+        options: ["Oxford University", "Dartmouth Conference", "Turing Lab", "IBM Office"],
+        correct: 1,
+        explanation: "بمؤتمر دارتموث (Dartmouth Conference)."
+    },
+    {
+        question: "When was the term 'Artificial Intelligence' coined?",
+        translation: "شوكت انصاغ مصطلح 'الذكاء الاصطناعي'؟",
+        options: ["1950", "1956", "1965", "1980"],
+        correct: 1,
+        explanation: "سنة 1956."
+    },
+    {
+        question: "Who is one of the researchers who laid the foundation for AI in 1956?",
+        translation: "منو من الباحثين اللي وضعوا أساس العلم بسنة 1956؟",
+        options: ["Alan Turing", "John McCarthy", "Bill Gates", "Steve Jobs"],
+        correct: 1,
+        explanation: "جون مكارثي (John McCarthy)."
+    },
+    {
+        question: "Early AI programs in the 1960s focused on:",
+        translation: "برامج الـ AI المبكرة بالستينات ركزت على:",
+        options: ["Big Data", "Symbolic reasoning", "Robotics", "Deep learning"],
+        correct: 1,
+        explanation: "التفكير الرمزي (Symbolic reasoning)."
+    },
+    {
+        question: "Which of these was an early AI program?",
+        translation: "يا وحدة من ذني جانت من البرامج المبكرة؟",
+        options: ["Alexa", "ELIZA", "ChatGPT", "Siri"],
+        correct: 1,
+        explanation: "برنامج (ELIZA)."
+    },
+    {
+        question: "What limited AI progress in the 1970s?",
+        translation: "شنو اللي حد من تطور الـ AI بالسبعينات؟",
+        options: ["Lack of ideas", "Computational power", "Government bans", "Human interest"],
+        correct: 1,
+        explanation: "ضعف قوة الحواسب وكتها (Computational power)."
+    },
+    {
+        question: "The rise of expert systems occurred in the:",
+        translation: "صعود الأنظمة الخبيرة صار بيا فترة؟",
+        options: ["1950s", "1960s", "1980s", "2010s"],
+        correct: 2,
+        explanation: "بفترة الثمانينات (1980s)."
+    },
+    {
+        question: "Expert systems used which approach?",
+        translation: "الأنظمة الخبيرة استخدمت يا نهج؟",
+        options: ["Rule-based", "Random guessing", "Manual data entry", "Physical sensors"],
+        correct: 0,
+        explanation: "النهج القائم على القواعد (Rule-based)."
+    },
+    {
+        question: "Expert systems were often used for:",
+        translation: "الأنظمة الخبيرة جانت تستخدم غالباً لـ:",
+        options: ["Playing music", "Medical diagnosis", "Social media", "Video editing"],
+        correct: 1,
+        explanation: "التشخيص الطبي (Medical diagnosis)."
+    },
+    {
+        question: "Machine learning gained significant traction in the:",
+        translation: "تعلم الآلة صار كلش مشهور بيا فترة؟",
+        options: ["1950s", "1990s-2000s", "1970s", "1940s"],
+        correct: 1,
+        explanation: "بالتسعينات وبداية الألفينات."
+    },
+    {
+        question: "Which algorithm enabled computers to learn from data in the 90s?",
+        translation: "يا خوارزمية خلت الحواسب تتعلم من البيانات بالتسعينات؟",
+        options: ["Logic Theorist", "Neural networks", "Basic math", "Simple loops"],
+        correct: 1,
+        explanation: "الشبكات العصبية (Neural networks)."
+    },
+    {
+        question: "What revolutionized AI in the 2010s?",
+        translation: "شنو اللي ثور (حدث ثورة) بالـ AI بسنة 2010؟",
+        options: ["Rule-based systems", "Big data and GPUs", "Paper files", "Slower processors"],
+        correct: 1,
+        explanation: "البيانات الضخمة وكروت الشاشة (Big data and GPUs)."
+    },
+    {
+        question: "'Autonomous systems' became a breakthrough during:",
+        translation: "الأنظمة المستقلة صارت طفرة بيا فترة؟",
+        options: ["1956", "1980s", "2010s-Present", "1950s"],
+        correct: 2,
+        explanation: "من الـ 2010 ولحد يومنا هذا."
+    },
+    
+    {
+        question: "What is a subset of AI that learns from data without explicit programming?",
+        translation: "شنو هو جزء الـ AI اللي يتعلم من البيانات بدون برمجة مباشرة؟",
+        options: ["Robotics", "Machine Learning", "Computer Vision", "Expert Systems"],
+        correct: 1,
+        explanation: "تعلم الآلة (Machine Learning)."
+    },
+    {
+        question: "Which of these is a technique of Machine Learning?",
+        translation: "يا وحدة من ذني هي تقنية من تقنيات تعلم الآلة؟",
+        options: ["Manual learning", "Supervised learning", "Emotional learning", "Physical training"],
+        correct: 1,
+        explanation: "التعلم الخاضع للإشراف (Supervised learning)."
+    },
+    {
+        question: "NLP stands for:",
+        translation: "مصطلح NLP هو اختصار لـ:",
+        options: ["Natural Logic Processing", "Natural Language Processing", "Network Language Power", "New Language Program"],
+        correct: 1,
+        explanation: "معالجة اللغات الطبيعية (Natural Language Processing)."
+    },
+    {
+        question: "Which technology enables machines to understand human language?",
+        translation: "يا تقنية تخلي الآلات تفهم لغة البشر؟",
+        options: ["Computer Vision", "NLP", "Robotics", "Expert Systems"],
+        correct: 1,
+        explanation: "تقنية NLP."
+    },
+    {
+        question: "Chatbots and translation apps primarily use:",
+        translation: "بوتات الدردشة وتطبيقات الترجمة تستخدم بشكل أساسي:",
+        options: ["Robotics", "NLP", "Logic Theorist", "Super AI"],
+        correct: 1,
+        explanation: "تعتمد على معالجة اللغات الطبيعية (NLP)."
+    },
+    {
+        question: "Object detection and face recognition are part of:",
+        translation: "كشف الأجسام وبصمة الوجه جزء من:",
+        options: ["NLP", "Computer Vision", "Expert Systems", "Rule-based AI"],
+        correct: 1,
+        explanation: "جزء من الرؤية الحاسوبية (Computer Vision)."
+    },
+    {
+        question: "Robotics combines AI with:",
+        translation: "الروبوتات تجمع الـ AI وية:",
+        options: ["Biology", "Mechanical engineering", "Chemistry", "Accounting"],
+        correct: 1,
+        explanation: "تجمعه وية الهندسة الميكانيكية (Mechanical engineering)."
+    },
+    {
+        question: "Machines capable of performing tasks in the physical world are called:",
+        translation: "الآلات اللي تسوي مهام بالعالم المادي تسمى:",
+        options: ["Chatbots", "Robots", "Neural networks", "Algorithms"],
+        correct: 1,
+        explanation: "تسمى روبوتات (Robots)."
+    },
+    {
+        question: "Which systems emulate human expertise in specific domains?",
+        translation: "يا أنظمة تقلد خبرة البشر بمجالات محددة؟",
+        options: ["General AI", "Expert Systems", "Super AI", "NLP"],
+        correct: 1,
+        explanation: "الأنظمة الخبيرة (Expert Systems)."
+    },
+    {
+        question: "Reinforcement learning is a type of:",
+        translation: "التعلم التعزيزي (Reinforcement learning) هو نوع من:",
+        options: ["Computer Vision", "Machine Learning", "Robotics hardware", "Expert systems"],
+        correct: 1,
+        explanation: "هو أحد أنواع تعلم الآلة."
+    },
+    {
+        question: "Which of these is NOT a technique of Machine Learning?",
+        translation: "يا وحدة من ذني 'ليست' من تقنيات تعلم الآلة؟",
+        options: ["Supervised learning", "Reinforcement learning", "Mechanical learning", "Unsupervised learning"],
+        correct: 2,
+        explanation: "ماكو شي اسمه (Mechanical learning)."
+    },
+    {
+        question: "Natural Language Processing (NLP) enables machines to:",
+        translation: "تقنية NLP تخلي الآلات تكدر:",
+        options: ["See physical objects", "Move mechanical arms", "generate human language", "Increase CPU clock speed"],
+        correct: 2,
+        explanation: "تولد لغة بشرية وتفهمها."
+    },
+    {
+        question: "In which domain are Expert Systems used?",
+        translation: "بيا مجال نستخدم الأنظمة الخبيرة؟",
+        options: ["Video game graphics", "financial analysis", "Physical sports", "Social media scrolling"],
+        correct: 1,
+        explanation: "التحليل المالي (financial analysis)."
+    },
+    
+    {
+        question: "AI systems can inherit biases from:",
+        translation: "أنظمة الـ AI ممكن تورث التحيز من:",
+        options: ["Their metal parts", "Training data", "The weather", "Offline storage"],
+        correct: 1,
+        explanation: "من بيانات التدريب (Training data)."
+    },
+    {
+        question: "Ensuring fairness in AI decision-making is a:",
+        translation: "ضمان العدالة بقرارات الـ AI يعتبر:",
+        options: ["Technical task", "Critical ethical challenge", "Minor issue", "Past problem"],
+        correct: 1,
+        explanation: "تحدي أخلاقي حرج (Critical ethical challenge)."
+    },
+    {
+        question: "A major ethical challenge of AI is:",
+        translation: "من التحديات الأخلاقية الكبيرة للـ AI هو:",
+        options: ["Faster computers", "Job displacement", "Better software", "More data"],
+        correct: 1,
+        explanation: "إزاحة الوظائف (خسارة الناس لعملهم)."
+    },
+    {
+        question: "Determining responsibility for AI decisions is an issue of:",
+        translation: "تحديد المسؤولية عن قرارات الـ AI هي قضية:",
+        options: ["Hardware", "Accountability", "Speed", "Storage"],
+        correct: 1,
+        explanation: "قضية المساءلة (Accountability)."
+    },
+    {
+        question: "Accountability is critical in areas like:",
+        translation: "المساءلة ضرورية جداً بمجالات مثل:",
+        options: ["Playing games", "Autonomous vehicles", "Sorting mail", "Watching movies"],
+        correct: 1,
+        explanation: "بالسيارات ذاتية القيادة لأن بيها أرواح."
+    },
+    {
+        question: "Ethical AI development ensures systems align with:",
+        translation: "تطوير الـ AI الأخلاقي يضمن تماشي الأنظمة وية:",
+        options: ["Machine code", "Human values", "Profit only", "Algorithm speed"],
+        correct: 1,
+        explanation: "القيم الإنسانية (Human values)."
+    },
+    {
+        question: "What is essential for building trust in AI?",
+        translation: "شنو الضروري لبناء الثقة بالذكاء الاصطناعي؟",
+        options: ["Higher prices", "Developing explainable AI", "Larger size", "Less data"],
+        correct: 1,
+        explanation: "تطوير AI قابل للتفسير (explainable AI)."
+    },
+    {
+        question: "Unfair or discriminatory outcomes in AI are often caused by:",
+        translation: "النتائج الظالمة أو التمييزية بالـ AI غالباً سببها:",
+        options: ["Fast processors", "Bias", "Good data", "Transparency"],
+        correct: 1,
+        explanation: "بسبب التحيز (Bias)."
+    },
+    {
+        question: "Transparency is a solution for which AI challenge?",
+        translation: "الشفافية هي حل لأس تحدي بالـ AI؟",
+        options: ["Battery drain", "Bias and Fairness", "Slow speed", "Small memory"],
+        correct: 1,
+        explanation: "حل لمشاكل التحيز والعدالة."
+    },
+    {
+        question: "Misuse of AI can include:",
+        translation: "إساءة استخدام الـ AI ممكن تتضمن:",
+        options: ["Faster calculations", "Autonomous weapons", "Better translation", "Easier gaming"],
+        correct: 1,
+        explanation: "الأسلحة ذاتية القيادة (Autonomous weapons)."
+    },
+    {
+        question: "AI 'Black boxes' refer to a lack of:",
+        translation: "مصطلح 'الصناديق السوداء' بالـ AI يشير لنقص في:",
+        options: ["Color", "Explainability", "Electricity", "Data"],
+        correct: 1,
+        explanation: "نقص القدرة على التفسير (Explainability)."
+    },
+    {
+        question: "Sentiment analysis is a task for:",
+        translation: "تحليل المشاعر هي مهمة لـ:",
+        options: ["Robotics", "NLP", "Expert systems", "Mechanical engineering"],
+        correct: 1,
+        explanation: "مهمة خاصة بتقنية NLP."
+    },
+    {
+        question: "Support vector machines are used in:",
+        translation: "خوارزمية Support vector machines تستخدم في:",
+        options: ["1950s AI", "Machine learning", "Mechanical robotics", "Simple calculators"],
+        correct: 1,
+        explanation: "تستخدم بتعلم الآلة (Machine learning)."
+    },
+    {
+        question: "'Workforce reskilling' is a response to:",
+        translation: "إعادة تدريب القوى العاملة هي استجابة لـ:",
+        options: ["Bias", "Job displacement", "Privacy", "Computer Vision"],
+        correct: 1,
+        explanation: "استجابة لإزاحة الوظائف بسبب الـ AI."
+    },
+    {
+        question: "Ensuring AI aligns with human values and avoids harm is part of:",
+        translation: "ضمان تماشي الـ AI وية القيم البشرية وتجنب الضرر جزء من:",
+        options: ["Machine Learning", "Ethical AI Development", "Computer Vision", "Symbolic Logic"],
+        correct: 1,
+        explanation: "جزء من تطوير الـ AI الأخلاقي."
+    },
+    {
+        question: "Machine Learning is a ________ of Artificial Intelligence.",
+        translation: "تعلم الآلة هو ________ من الذكاء الاصطناعي.",
+        options: ["Subset", "Synonym", "Competitor", "Hardware base"],
+        correct: 0,
+        explanation: "هو جزء أو فرع (Subset) منه."
+    },
+    {
+        question: "What makes Deep Learning 'Deep'?",
+        translation: "شنو اللي يخلي التعلم العميق 'عميق'؟",
+        options: ["Hard to understand", "Multiple layers of networks", "Large database size", "Complex coding language"],
+        correct: 1,
+        explanation: "بسبب وجود طبقات متعددة من الشبكات (Multiple layers)."
+    },
+    {
+        question: "Rule-based systems are the foundation of:",
+        translation: "الأنظمة القائمة على القواعد هي أساس:",
+        options: ["Deep Learning", "Neural Networks", "Expert Systems", "Computer Vision"],
+        correct: 2,
+        explanation: "هي أساس الأنظمة الخبيرة."
+    },
+    {
+        question: "A self-driving car uses ________ to detect pedestrians.",
+        translation: "السيارة ذاتية القيادة تستخدم ________ حتى تكشف المشاة.",
+        options: ["NLP", "Computer Vision", "Expert Systems", "Symbolic Reasoning"],
+        correct: 1,
+        explanation: "تستخدم الرؤية الحاسوبية (Computer Vision)."
+    },
+    {
+        question: "To improve without explicit programming, a system uses:",
+        translation: "حتى يتحسن النظام بدون برمجة صريحة، يستخدم:",
+        options: ["Robotics", "Machine Learning", "Heuristics", "Mainframes"],
+        correct: 1,
+        explanation: "يستخدم تعلم الآلة."
+    },
+    {
+        question: "Which is a major challenge for AI in healthcare decisions?",
+        translation: "شنو هو التحدي الأكبر للـ AI بقرارات الرعاية الصحية؟",
+        options: ["Speed", "Accountability", "Storage", "Cost"],
+        correct: 1,
+        explanation: "المساءلة (Accountability) منو المسؤول لو صار خطأ."
+    },
+    {
+        question: "Logic Theorist and ELIZA are examples of:",
+        translation: "برنامج Logic Theorist و ELIZA هم أمثلة على:",
+        options: ["Modern Deep Learning", "Early symbolic reasoning", "Super AI", "Computer Vision"],
+        correct: 1,
+        explanation: "أمثلة على التفكير الرمزي المبكر."
+    },
+    {
+        question: "Which decade focused on 'Rule-based' expert systems?",
+        translation: "يا عقد ركز على الأنظمة الخبيرة القائمة على القواعد؟",
+        options: ["1950s", "1960s", "1980s", "2010s"],
+        correct: 2,
+        explanation: "عقد الثمانينات."
+    },
+    {
+        question: "Neural networks are a core part of:",
+        translation: "الشبكات العصبية جزء أساسي من:",
+        options: ["Expert Systems", "Machine Learning", "Robotics hardware", "Symbolic reasoning"],
+        correct: 1,
+        explanation: "جزء من تعلم الآلة."
+    },
+    {
+        question: "Deep Learning is a specialized form of:",
+        translation: "التعلم العميق هو شكل متخصص من:",
+        options: ["NLP", "Machine Learning", "Computer Vision", "General AI"],
+        correct: 1,
+        explanation: "شكل متطور من تعلم الآلة."
+    },
+    {
+        question: "Which field uses 'Supervised' and 'Unsupervised' techniques?",
+        translation: "يا مجال يستخدم تقنيات 'الخاضع للإشراف' و 'غير الخاضع للإشراف'؟",
+        options: ["Robotics", "Machine Learning", "Expert Systems", "Computer Vision"],
+        correct: 1,
+        explanation: "مجال تعلم الآلة."
+    },
+    {
+        question: "Why is 'Explainable AI' important?",
+        translation: "ليش الـ 'AI القابل للتفسير' مهم؟",
+        options: ["To make AI faster", "To build trust", "To save energy", "To replace humans"],
+        correct: 1,
+        explanation: "حتى نبني ثقة وية المستخدمين."
+    },
+    {
+        question: "'Strong AI' is a synonym for:",
+        translation: "الذكاء الاصطناعي القوي (Strong AI) هو مرادف لـ:",
+        options: ["Narrow AI", "General AI", "Super AI", "Robotics"],
+        correct: 1,
+        explanation: "مرادف للذكاء الاصطناعي العام."
+    },
+    {
+        question: "General AI is currently:",
+        translation: "الذكاء الاصطناعي العام يعتبر حالياً:",
+        options: ["Widely used", "Virtual", "Obsolete", "Simple"],
+        correct: 1,
+        explanation: "يعتبر افتراضي/نظري (Virtual) ولم يتحقق بالكامل بعد."
+    }
+                ]
+            },
+            {
+                id: 7,
+                title: "Applications and Tools of Al م7و8",
+                icon: "🛠️",
+                questions: [
+                  
+    {
+        question: "AI techniques can perform tasks that are:",
+        translation: "تقنيات الذكاء الاصطناعي تكدر تسوي مهام تكون:",
+        options: ["Only repetitive", "Simple to complex cognitive", "Only physical", "Non-intelligent"],
+        correct: 1,
+        explanation: "الـ AI يسوي مهام إدراكية (عقلية) تتراوح من البسيطة للمعقدة."
+    },
+    {
+        question: "In manufacturing, AI improves efficiency by:",
+        translation: "بالتصنيع، الذكاء الاصطناعي يحسن الكفاءة عن طريق:",
+        options: ["Increasing manual labor", "Automating assembly and inspection", "Reducing computer use", "Hiring more staff"],
+        correct: 1,
+        explanation: "عن طريق جعل التجميع والفحص آلي (Automating)."
+    },
+    {
+        question: "AI helps doctors diagnose diseases and:",
+        translation: "الـ AI يساعد الأطباء بتشخيص الأمراض و:",
+        options: ["Sell medicines", "Develop new treatments", "Design hospitals", "Print bills"],
+        correct: 1,
+        explanation: "يساعدهم بتطوير علاجات جديدة."
+    },
+    {
+        question: "AI can help doctors diagnose diseases:",
+        translation: "الـ AI يكدر يساعد الأطباء بتشخيص الأمراض:",
+        options: ["Later than usual", "Earlier and more accurately", "Without any data", "Only in emergencies"],
+        correct: 1,
+        explanation: "يساعد بالتشخيص بوكت مبكر وبدقة أعلى."
+    },
+    {
+        question: "AI develops new drugs by analyzing:",
+        translation: "الـ AI يطور أدوية جديدة عن طريق تحليل:",
+        options: ["Small notes", "Large datasets of patient data", "Single patients", "Weather reports"],
+        correct: 1,
+        explanation: "يحلل مجموعات بيانات ضخمة لبيانات المرضى."
+    },
+    {
+        question: "'Personalized care' means treatment plans are:",
+        translation: "الرعاية الشخصية (Personalized care) تعني خطط العلاج تكون:",
+        options: ["The same for everyone", "Tailored to specific patient needs", "Very expensive", "Done manually"],
+        correct: 1,
+        explanation: "تكون مفصلة حسب احتياج كل مريض وحده."
+    },
+    {
+        question: "AI in education can be used to:",
+        translation: "الذكاء الاصطناعي بالتعليم ممكن نستخدمه حتى:",
+        options: ["Replace students", "Personalize learning", "Close schools", "Increase fees"],
+        correct: 1,
+        explanation: "نخلي التعليم شخصي (Personalize learning) لكل طالب."
+    },
+    {
+        question: "AI improves student engagement by providing:",
+        translation: "الـ AI يحسن تفاعل الطلاب من خلال توفير:",
+        options: ["Harder tests", "Interactive experiences", "More homework", "Less feedback"],
+        correct: 1,
+        explanation: "توفير تجارب تفاعلية ممتعة."
+    },
+    {
+        question: "What kind of feedback can AI provide to students?",
+        translation: "يا نوع من التقييم (Feedback) ينطيه الـ AI للطلاب؟",
+        options: ["Real-time feedback", "Yearly feedback", "Delayed feedback", "No feedback"],
+        correct: 0,
+        explanation: "ينطي تقييم فوري وبنفس اللحظة (Real-time)."
+    },
+    {
+        question: "Which of these is an automated administrative task in schools?",
+        translation: "يا وحدة من ذني مهمة إدارية مؤتمتة بالمدارس؟",
+        options: ["Grading papers", "Teaching sports", "Playing games", "Cleaning rooms"],
+        correct: 0,
+        explanation: "تصحيح الأوراق تعتبر مهمة إدارية يكدر يسويها الـ AI."
+    },
+    {
+        question: "Scheduling classes can be assisted by:",
+        translation: "جدولة الحصص الدراسية ممكن يساعد بيها:",
+        options: ["AI models", "Students", "Manual clocks", "Drivers"],
+        correct: 0,
+        explanation: "نماذج الذكاء الاصطناعي هي اللي ترتب الجداول."
+    },
+    {
+        question: "AI algorithms have been used in transportation for:",
+        translation: "خوارزميات الـ AI مستخدمة بقطاع النقل منذ:",
+        options: ["Two days", "Decades", "One year", "A few hours"],
+        correct: 1,
+        explanation: "مستخدمة من عقود طويلة (Decades)."
+    },
+    {
+        question: "Early smart systems in transportation were tested in:",
+        translation: "الأنظمة الذكية المبكرة بالنقل وين جانوا يجربوها؟",
+        options: ["Public streets", "Laboratories", "Schools", "Shops"],
+        correct: 1,
+        explanation: "جانوا يجربوها بالمختبرات (Laboratories)."
+    },
+    {
+        question: "Rapid progress in self-driving cars started in:",
+        translation: "التقدم السريع بالسيارات ذاتية القيادة بدأ سنة:",
+        options: ["1990", "2004", "1980", "2020"],
+        correct: 1,
+        explanation: "بدأ من سنة 2004."
+    },
+    {
+        question: "Self-driving cars rely on machine learning and:",
+        translation: "السيارات ذاتية القيادة تعتمد على تعلم الآلة و:",
+        options: ["Paper maps", "Sensing technology", "Human drivers", "Radio waves"],
+        correct: 1,
+        explanation: "تعتمد على تقنيات الاستشعار (Sensing technology)."
+    },
+    {
+        question: "Route optimization solutions gained traction with:",
+        translation: "حلول تحسين المسارات صارت مشهورة وية ظهور:",
+        options: ["Manual logs", "Computerized systems", "Bicycles", "Phone calls"],
+        correct: 1,
+        explanation: "الأنظمة الحاسوبية هي اللي فعلتها."
+    },
+    {
+        question: "SCATS stand for:",
+        translation: "مصطلح SCATS هو اختصار لـ:",
+        options: ["Sydney Coordinated Adaptive Traffic System", "Super Computer and Traffic System", "Simple Car and Traffic Signal", "Smart City and Traffic Solution"],
+        correct: 0,
+        explanation: "نظام سيدني المنسق لإدارة المرور التكيفي."
+    },
+    {
+        question: "SCATS was developed in the:",
+        translation: "نظام SCATS تم تطويره بالـ:",
+        options: ["1950s", "1970s", "2010s", "2024"],
+        correct: 1,
+        explanation: "تطور بفترة السبعينات (1970s)."
+    },
+    {
+        question: "SCATS is used for:",
+        translation: "نظام SCATS يستخدم لـ:",
+        options: ["Car manufacturing", "Traffic management", "Flight booking", "Train cleaning"],
+        correct: 1,
+        explanation: "يستخدم لإدارة المرور (Traffic management)."
+    },
+    {
+        question: "AI marketing makes automated decisions based on:",
+        translation: "التسويق بالـ AI يتخذ قرارات مؤتمتة بناءً على:",
+        options: ["Human feelings", "Data collection and analysis", "Random choice", "TV shows"],
+        correct: 1,
+        explanation: "بناءً على جمع وتحليل البيانات."
+    },
+    {
+        question: "AI is essential in digital marketing when:",
+        translation: "الـ AI يكون ضروري بالتسويق الرقمي من نحتاج:",
+        options: ["Speed is required", "The budget is low", "No data is available", "Employees are sleeping"],
+        correct: 0,
+        explanation: "من تكون السرعة ضرورية (Speed is required)."
+    },
+    {
+        question: "'Sifting through large amounts of data' is part of:",
+        translation: "عملية 'فرز كميات كبيرة من البيانات' هي جزء من:",
+        options: ["Data Analysis", "Content Generation", "Physical delivery", "Media Buying"],
+        correct: 0,
+        explanation: "جزء من تحليل البيانات (Data Analysis)."
+    },
+    {
+        question: "What is used to create human-like language for bots?",
+        translation: "شنو اللي يستخدم لصناعة لغة تشبه لغة البشر للبوتات؟",
+        options: ["SCATS", "NLP", "GPS", "Manufacturing"],
+        correct: 1,
+        explanation: "تقنية NLP (معالجة اللغات الطبيعية)."
+    },
+    {
+        question: "NLP helps in creating:",
+        translation: "تقنية NLP تساعد بصناعة:",
+        options: ["Car engines", "Customer service bots", "Traffic lights", "Hospital beds"],
+        correct: 1,
+        explanation: "بوتات خدمة العملاء."
+    },
+    {
+        question: "'Media Buying' aims to reach:",
+        translation: "عملية 'شراء الوسائط' تهدف للوصول لـ:",
+        options: ["The moon", "The target audience", "The old records", "No one"],
+        correct: 1,
+        explanation: "الوصول للجمهور المستهدف (Target audience)."
+    },
+    {
+        question: "Predictors of effective ad placements are used in:",
+        translation: "متنبئات وضع الإعلانات الفعالة تستخدم في:",
+        options: ["Education", "Media Buying", "Healthcare", "Manufacturing"],
+        correct: 1,
+        explanation: "تستخدم في شراء الوسائط (Media Buying)."
+    },
+    {
+        question: "Automated decision-making tools use:",
+        translation: "أدوات اتخاذ القرار المؤتمتة تستخدم:",
+        options: ["Future guesses", "Past or outside data", "Magic", "No data"],
+        correct: 1,
+        explanation: "تستخدم بيانات سابقة أو مدخلات خارجية."
+    },
+    {
+        question: "Content generation includes writing:",
+        translation: "توليد المحتوى يتضمن كتابة:",
+        options: ["Email subject lines", "Paper books only", "Manual scripts", "Physical letters"],
+        correct: 0,
+        explanation: "مثل كتابة عناوين الإيميلات."
+    },
+    {
+        question: "AI can generate content like:",
+        translation: "الـ AI يكدر يولد محتوى مثل:",
+        options: ["Video captions", "Car tires", "Medicine bottles", "School desks"],
+        correct: 0,
+        explanation: "مثل أوصاف الفيديوهات (Video captions)."
+    },
+    {
+        question: "Writing web copy and blogs is a part of:",
+        translation: "كتابة محتوى المواقع والمدونات جزء من:",
+        options: ["Traffic management", "Content Generation", "Surgery", "Teaching"],
+        correct: 1,
+        explanation: "جزء من توليد المحتوى (Content Generation)."
+    },
+    {
+        question: "Which car company turned cars into digital masterpieces?",
+        translation: "يا شركة سيارات حولت سياراتها لتحف رقمية؟",
+        options: ["Ford", "BMW", "Toyota", "Tesla"],
+        correct: 1,
+        explanation: "شركة BMW."
+    },
+    {
+        question: "BMW used which type of AI for its designs?",
+        translation: "BMW استخدمت يا نوع من الـ AI لتصاميمها؟",
+        options: ["Weak AI", "Generative AI", "Simple AI", "Manual AI"],
+        correct: 1,
+        explanation: "الذكاء الاصطناعي التوليدي (Generative AI)."
+    },
+    {
+        question: "'Route planning' is a key task in:",
+        translation: "تخطيط المسار (Route planning) هو مهمة أساسية في:",
+        options: ["Healthcare", "Transportation", "Advertising", "Education"],
+        correct: 1,
+        explanation: "مهمة أساسية بقطاع النقل."
+    },
+    {
+        question: "Identifying patterns in patient data is a:",
+        translation: "تحديد الأنماط ببيانات المرضى هو مهمة في:",
+        options: ["Healthcare task", "Marketing task", "Transport task", "Manufacturing task"],
+        correct: 0,
+        explanation: "مهمة خاصة بالرعاية الصحية."
+    },
+    {
+        question: "AI in manufacturing focuses on 'detecting defects' to improve:",
+        translation: "الـ AI بالتصنيع يركز على 'كشف العيوب' حتى يحسن الـ:",
+        options: ["Speed", "Quality", "Size", "Color"],
+        correct: 1,
+        explanation: "حتى يحسن الجودة (Quality)."
+    },
+    {
+        question: "Chatbots for customer service use:",
+        translation: "بوتات خدمة العملاء تستخدم تقنية:",
+        options: ["NLP", "SCATS", "GPUs", "Manufacturing robots"],
+        correct: 0,
+        explanation: "تستخدم تقنية NLP."
+    },
+    {
+        question: "Tailoring instruction to student needs is called:",
+        translation: "تفصيل التعليم حسب احتياج الطالب يسمى:",
+        options: ["Group learning", "Personalized learning", "Global learning", "Random learning"],
+        correct: 1,
+        explanation: "يسمى التعليم الشخصي (Personalized learning)."
+    },
+    {
+        question: "'Automated decisions' are a core part of:",
+        translation: "القرارات المؤتمتة جزء أساسي من:",
+        options: ["AI Marketing", "Manual labor", "Physical education", "Basic math"],
+        correct: 0,
+        explanation: "جزء أساسي من تسويق الـ AI."
+    },
+    {
+        question: "SCATS was first used across countries in the early:",
+        translation: "SCATS بدأ استخدامه بين الدول في بداية الـ:",
+        options: ["1960s", "1980s", "2000s", "2020s"],
+        correct: 1,
+        explanation: "ببداية الثمانينات (1980s)."
+    },
+    {
+        question: "Developing new drugs is a goal of AI in:",
+        translation: "تطوير أدوية جديدة هو هدف للـ AI في:",
+        options: ["Marketing", "Healthcare", "Advertising", "Transportation"],
+        correct: 1,
+        explanation: "هدف بقطاع الرعاية الصحية."
+    },
+    {
+        question: "Automated 'assembly and inspection' is found in:",
+        translation: "التجميع والفحص الآلي موجود في:",
+        options: ["Schools", "Manufacturing", "Hospitals", "Buses"],
+        correct: 1,
+        explanation: "موجود بالتصنيع (Manufacturing)."
+    },
+    {
+        question: "Speed is essential in:",
+        translation: "السرعة هي عامل أساسي في:",
+        options: ["Digital marketing", "Old books", "Manual painting", "Offline filing"],
+        correct: 0,
+        explanation: "عامل أساسي بالتسويق الرقمي."
+    },
+    {
+        question: "Generative AI for BMW produced:",
+        translation: "الـ AI التوليدي لشركة BMW أنتج:",
+        options: ["Better fuel", "Digital masterpieces", "Fast drivers", "New tires"],
+        correct: 1,
+        explanation: "أنتج تحف رقمية (Digital masterpieces)."
+    },
+    {
+        question: "AI applications are:",
+        translation: "تطبيقات الذكاء الاصطناعي هي عبارة عن:",
+        options: ["Mechanical tools", "Software programs", "Biological cells", "Human employees"],
+        correct: 1,
+        explanation: "هي برامج كمبيوتر (Software programs)."
+    },
+    {
+        question: "SCATS is an example of an AI system used in:",
+        translation: "نظام SCATS هو مثال لنظام AI يستخدم في:",
+        options: ["Medical diagnosis", "Traffic management", "Personalized learning", "Media buying"],
+        correct: 1,
+        explanation: "يستخدم في إدارة المرور."
+    },
+    {
+        question: "AI marketing makes automated decisions based on:",
+        translation: "تسويق الـ AI يتخذ قرارات مؤتمتة بناءً على:",
+        options: ["Personal opinions", "Data collection and audience trends", "Random guesses", "Manual sorting only"],
+        correct: 1,
+        explanation: "يعتمد على جمع البيانات وتوجهات الجمهور."
+    },
+    {
+        question: "BMW used ________ AI to turn its cars into digital masterpieces.",
+        translation: "BMW استخدمت الـ AI الـ ________ حتى تحول سياراتها لتحف رقمية.",
+        options: ["Simple", "Generative", "Mechanical", "Weak"],
+        correct: 1,
+        explanation: "استخدمت الـ Generative AI."
+    },
+    {
+        question: "To develop new drugs, AI analyzes:",
+        translation: "لتطوير أدوية جديدة، الـ AI يحلل:",
+        options: ["Small files", "Large datasets", "Video games", "Classroom schedules"],
+        correct: 1,
+        explanation: "يحلل مجموعات بيانات ضخمة."
+    },
+    {
+        question: "Grading papers is an example of ________ tasks in education.",
+        translation: "تصحيح الأوراق هو مثال للمهام الـ ________ في التعليم.",
+        options: ["Creative", "Administrative", "Physical", "Surgical"],
+        correct: 1,
+        explanation: "تعتبر مهام إدارية (Administrative)."
+    },
+    {
+        question: "Self-driving cars depend heavily on:",
+        translation: "السيارات ذاتية القيادة تعتمد بشكل كبير على:",
+        options: ["NLP", "Sensing technology", "Grading papers", "Media buying"],
+        correct: 1,
+        explanation: "تعتمد على تقنيات الاستشعار."
+    },
+    {
+        question: "AI marketing uses data to make ________ decisions.",
+        translation: "تسويق الـ AI يستخدم البيانات لاتخاذ قرارات ________.",
+        options: ["Manual", "Automated", "Random", "Slow"],
+        correct: 1,
+        explanation: "يتخذ قرارات مؤتمتة (Automated)."
+    },
+    {
+        question: "Predicting where to place an ad is called:",
+        translation: "التنبؤ بمكان وضع الإعلان يسمى:",
+        options: ["Data collection", "Media buying", "Content generation", "Assembly"],
+        correct: 1,
+        explanation: "يسمى شراء الوسائط (Media buying)."
+    },
+    {
+        question: "Analyzing human behavior data is key to effective:",
+        translation: "تحليل بيانات سلوك البشر هو مفتاح لـ ________ فعال:",
+        options: ["Assembly", "Advertising", "Grading", "Scheduling"],
+        correct: 1,
+        explanation: "مفتاح للإعلان (Advertising) الفعال."
+    },
+    {
+        question: "Marketing 'ROI' stands for Return on Investment. AI aims to:",
+        translation: "بالتسويق ROI تعني العائد على الاستثمار، الـ AI يهدف لـ:",
+        options: ["Decrease it", "Maximize it", "Ignore it", "Keep it zero"],
+        correct: 1,
+        explanation: "يهدف لزيادته لأقصى حد (Maximize it)."
+    },
+    {
+        question: "'Target audience' is a term used in:",
+        translation: "مصطلح 'الجمهور المستهدف' يستخدم في:",
+        options: ["Manufacturing", "Marketing and Advertising", "Traffic management", "Surgery"],
+        correct: 1,
+        explanation: "يستخدم في التسويق والإعلان."
+    }
+                ]
+            },
+            {
+                id: 9,
+                title: "AI In Mobile Phones",
+                icon: "📲",
+                questions: [
+    {
+        question: "What is the main role of AI in mobile phones?",
+        translation: "شنو الدور الأساسي للذكاء الاصطناعي بالموبايلات؟",
+        options: ["Making phones heavier", "Simulating human intelligence", "Increasing phone size", "Reducing applications"],
+        correct: 1,
+        explanation: "الدور الأساسي هو محاكاة ذكاء البشر حتى يخلي الموبايل يفتهم ويسوي مهام ذكية."
+    },
+    {
+        question: "Which technology allows phones to understand human language?",
+        translation: "يا تقنية تخلي الموبايلات تفهم لغة البشر؟",
+        options: ["Computer vision", "Machine learning", "Natural language processing", "Cloud storage"],
+        correct: 2,
+        explanation: "تقنية NLP (معالجة اللغات الطبيعية) هي المسؤولة عن فهم كلامنا."
+    },
+    {
+        question: "AI helps smartphones become more ______ .",
+        translation: "الذكاء الاصطناعي يساعد الهواتف الذكية حتى تصير أكثر ______ .",
+        options: ["expensive", "intelligent", "fragile", "heavy"],
+        correct: 1,
+        explanation: "يخليها أكثر ذكاءً (intelligent) باستيعاب احتياج المستخدم."
+    },
+    {
+        question: "Which feature uses AI to improve image quality?",
+        translation: "يا ميزة تستخدم الـ AI حتى تحسن جودة الصور؟",
+        options: ["Bluetooth", "Camera enhancements", "GPS", "Storage"],
+        correct: 1,
+        explanation: "تحسينات الكاميرا (Camera enhancements) تعتمد بشكل كبير على الـ AI."
+    },
+    {
+        question: "AI camera adjusts settings based on ______ .",
+        translation: "كاميرا الـ AI تعدل الإعدادات بناءً على ______ .",
+        options: ["battery", "storage", "scene and lighting", "internet"],
+        correct: 2,
+        explanation: "تعدل الإعدادات حسب المشهد والإضاءة (scene and lighting) اللي كدامها."
+    },
+    {
+        question: "Facial recognition is used mainly for ______ .",
+        translation: "بصمة الوجه (Facial recognition) تستخدم بشكل أساسي لـ ______ .",
+        options: ["gaming", "security", "music", "browsing"],
+        correct: 1,
+        explanation: "تستخدم للأمان (security) وحماية الجهاز."
+    },
+    {
+        question: "Fingerprint scanning is an example of ______ .",
+        translation: "مسح بصمة الإصبع يعتبر مثال على ______ .",
+        options: ["networking", "biometric security", "storage", "editing"],
+        correct: 1,
+        explanation: "هو نوع من الأمن البيومتري (biometric security)."
+    },
+    {
+        question: "AI security systems improve by ______ .",
+        translation: "أنظمة أمان الـ AI تتحسن من خلال ______ .",
+        options: ["stopping updates", "learning continuously", "deleting data", "slowing performance"],
+        correct: 1,
+        explanation: "تتحسن عن طريق التعلم المستمر (learning continuously)."
+    },
+    {
+        question: "Battery optimization helps to ______ .",
+        translation: "تحسين البطارية (Battery optimization) يساعد بـ ______ .",
+        options: ["reduce memory", "extend battery life", "increase size", "damage phone"],
+        correct: 1,
+        explanation: "يساعد بإطالة عمر البطارية (extend battery life)."
+    },
+    {
+        question: "AI learns battery usage based on ______ .",
+        translation: "الـ AI يتعلم استهلاك البطارية بناءً على ______ .",
+        options: ["games", "price", "user behavior", "brand"],
+        correct: 2,
+        explanation: "يتعلم من سلوك المستخدم (user behavior) وشلون يستعمل الموبايل."
+    },
+    {
+        question: "Background apps are controlled to ______ .",
+        translation: "يتم التحكم بتطبيقات الخلفية حتى ______ .",
+        options: ["waste energy", "save power", "delete files", "slow system"],
+        correct: 1,
+        explanation: "حتى نحافظ على الطاقة (save power) وما تخلص البطارية بسرعة."
+    },
+    {
+        question: "AI can predict ______ .",
+        translation: "الـ AI يكدر يتنبأ بـ ______ .",
+        options: ["screen size", "battery health", "phone color", "ringtone"],
+        correct: 1,
+        explanation: "يكدر يتوقع صحة البطارية (battery health) وعمرها."
+    },
+    {
+        question: "Health apps use AI to analyze ______ .",
+        translation: "تطبيقات الصحة تستخدم الـ AI لتحليل ______ .",
+        options: ["messages", "games", "sensor data", "videos"],
+        correct: 2,
+        explanation: "تحلل بيانات الحساسات (sensor data) مثل دقات القلب والخطوات."
+    },
+    {
+        question: "AI helps users make ____ health decisions.",
+        translation: "الـ AI يساعد المستخدمين ياخذون قرارات صحية ____ .",
+        options: ["random", "informed", "risky", "useless"],
+        correct: 1,
+        explanation: "يساعدهم ياخذون قرارات مبنية على معلومات (informed)."
+    },
+    {
+        question: "Sleep tracking is part of ______ .",
+        translation: "تتبع النوم (Sleep tracking) هو جزء من ______ .",
+        options: ["gaming", "health tracking", "messaging", "browsing"],
+        correct: 1,
+        explanation: "جزء من تتبع الصحة (health tracking)."
+    },
+    {
+        question: "AI can detect health ______ .",
+        translation: "الـ AI يكدر يكتشف الـ ______ الصحية .",
+        options: ["colors", "errors", "anomalies", "buttons"],
+        correct: 2,
+        explanation: "يكتشف الشغلات غير الطبيعية (anomalies) بصحة المستخدم."
+    },
+    {
+        question: "Face detection helps with ______ .",
+        translation: "كشف الوجه (Face detection) يساعد بـ ______ .",
+        options: ["storage", "focus accuracy", "battery drain", "overheating"],
+        correct: 1,
+        explanation: "يساعد بدقة الفوكس (focus accuracy) بالصور."
+    },
+    {
+        question: "Face tagging helps users to ______ .",
+        translation: "ميزة (Face tagging) تساعد المستخدمين بـ ______ .",
+        options: ["delete photos", "organize images", "break camera", "upload apps"],
+        correct: 1,
+        explanation: "تساعد بتنظيم الصور (organize images) حسب الأشخاص."
+    },
+    {
+        question: "Object recognition identifies ______ .",
+        translation: "ميزة التعرف على الأجسام (Object recognition) تحدد ______ .",
+        options: ["sounds", "passwords", "objects in scenes", "users"],
+        correct: 2,
+        explanation: "تحدد الأجسام الموجودة بالمشهد (مثل سيارة، شجرة، كلب)."
+    },
+    {
+        question: "Object recognition helps adjust ______ .",
+        translation: "التعرف على الأجسام يساعد بتعديل ______ .",
+        options: ["volume", "brightness and color", "storage", "language"],
+        correct: 1,
+        explanation: "يعدل السطوع والألوان (brightness and color) حسب الشيء اللي تصوره."
+    },
+    {
+        question: "Portrait mode creates ______ .",
+        translation: "وضع البورتريه (Portrait mode) يسوي ______ .",
+        options: ["noise", "blur background", "dark images", "slow photos"],
+        correct: 1,
+        explanation: "يسوي غواش بالخلفية (blur background) حتى يبرز الشخص."
+    },
+    {
+        question: "Portrait mode uses ______ .",
+        translation: "وضع البورتريه يستخدم ______ .",
+        options: ["GPS", "depth sensing", "Wi-Fi", "storage"],
+        correct: 1,
+        explanation: "يستخدم تحسس العمق (depth sensing) لعزل الخلفية."
+    },
+    {
+        question: "Bokeh effect means ______ .",
+        translation: "تأثير (Bokeh) معناه ______ .",
+        options: ["sharp background", "blurred background", "dark image", "noisy photo"],
+        correct: 1,
+        explanation: "معناه خلفية مغوشة (blurred background) بشكل فني."
+    },
+    {
+        question: "Night mode improves ______ .",
+        translation: "الوضع الليلي (Night mode) يحسن ______ .",
+        options: ["sound", "battery", "image clarity", "storage"],
+        correct: 2,
+        explanation: "يحسن وضوح الصورة (image clarity) بالأماكن المظلمة."
+    },
+    {
+        question: "Night mode reduces ______ .",
+        translation: "الوضع الليلي يقلل الـ ______ .",
+        options: ["brightness", "noise", "storage", "apps"],
+        correct: 1,
+        explanation: "يقلل التشويش (noise) اللي يصير بالصور المظلمة."
+    },
+    {
+        question: "AI analyzes light to adjust ______ .",
+        translation: "الـ AI يحلل الضوء حتى يعدل الـ ______ .",
+        options: ["exposure", "apps", "contacts", "files"],
+        correct: 0,
+        explanation: "يعدل التعريض الضوئي (exposure)."
+    },
+    {
+        question: "Personalization is based on ______ .",
+        translation: "التخصيص (Personalization) يعتمد على ______ .",
+        options: ["random data", "user behavior", "colors", "ads"],
+        correct: 1,
+        explanation: "يعتمد على سلوك المستخدم (user behavior)."
+    },
+    {
+        question: "AI can suggest ______ .",
+        translation: "الـ AI يكدر يقترح ______ .",
+        options: ["viruses", "apps", "errors", "damage"],
+        correct: 1,
+        explanation: "يكدر يقترح تطبيقات (apps) ممكن تهمك."
+    },
+    {
+        question: "Virtual assistants become better by ______ .",
+        translation: "المساعدين الافتراضيين (مثل سيري) يصيرون أفضل بـ ______ .",
+        options: ["forgetting users", "learning preferences", "slowing down", "deleting data"],
+        correct: 1,
+        explanation: "عن طريق تعلم تفضيلات المستخدم (learning preferences)."
+    },
+    {
+        question: "Predictive maintenance helps prevent ______ .",
+        translation: "الصيانة التنبؤية تساعد بمنع ______ .",
+        options: ["updates", "crashes", "charging", "storage"],
+        correct: 1,
+        explanation: "تساعد بمنع الانهيارات أو التوقفات المفاجئة (crashes)."
+    },
+    {
+        question: "AI monitors device ______ .",
+        translation: "الـ AI يراقب الـ ______ مالت الجهاز .",
+        options: ["color", "performance", "price", "brand"],
+        correct: 1,
+        explanation: "يراقب الأداء (performance)."
+    },
+    {
+        question: "Resource allocation helps device run ______ .",
+        translation: "توزيع الموارد (Resource allocation) يساعد الجهاز يشتغل بـ ______ .",
+        options: ["slowly", "smoothly", "loudly", "badly"],
+        correct: 1,
+        explanation: "يساعده يشتغل بسلاسة (smoothly)."
+    },
+    {
+        question: "AI extends the device’s ______ .",
+        translation: "الـ AI يطول الـ ______ مالت الجهاز .",
+        options: ["weight", "lifespan", "color", "size"],
+        correct: 1,
+        explanation: "يطول عمر الجهاز (lifespan)."
+    },
+    {
+        question: "Scene recognition helps in ______ .",
+        translation: "ميزة التعرف على المشهد تساعد بـ ______ .",
+        options: ["better photos", "calls", "storage", "updates"],
+        correct: 0,
+        explanation: "تساعد بالحصول على صور أفضل (better photos)."
+    },
+    {
+        question: "Object tracking is used in ______ .",
+        translation: "تتبع الأجسام (Object tracking) يستخدم في ______ .",
+        options: ["editing", "photography", "calling", "texting"],
+        correct: 1,
+        explanation: "يستخدم بالتصوير الفوتوغرافي (photography)."
+    },
+    {
+        question: "AI image processing provides ______ .",
+        translation: "معالجة الصور بالـ AI تنطينا جودة ______ .",
+        options: ["low quality", "professional quality", "noise", "errors"],
+        correct: 1,
+        explanation: "تنطي جودة احترافية (professional quality)."
+    },
+    {
+        question: "AI helps in language ______ .",
+        translation: "الـ AI يساعد بـ ______ اللغة .",
+        options: ["deletion", "translation", "storage", "design"],
+        correct: 1,
+        explanation: "يساعد بالترجمة (translation)."
+    },
+    {
+        question: "Real-time translation helps in ______ .",
+        translation: "الترجمة الفورية تساعد بـ ______ .",
+        options: ["gaming", "global communication", "charging", "storage"],
+        correct: 1,
+        explanation: "تساعد بالتواصل العالمي (global communication)."
+    },
+    {
+        question: "AI improves voice ______ .",
+        translation: "الـ AI يحسن الـ ______ الصوتي .",
+        options: ["volume", "recognition", "noise", "pitch"],
+        correct: 1,
+        explanation: "يحسن التعرف الصوتي (recognition)."
+    },
+    {
+        question: "AI makes smartphones more ______ .",
+        translation: "الـ AI يخلي الهواتف الذكية أكثر ______ .",
+        options: ["limited", "powerful", "heavy", "expensive"],
+        correct: 1,
+        explanation: "يخليها أكثر قوة (powerful)."
+    }
+           
+ 
+                ]
+            }
+        ];
+
+        let currentLecture = null;
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let showTranslation = false;
+        let isDarkMode = false;
+
+        function preventCopyPaste() {
+            document.addEventListener('contextmenu', e => e.preventDefault());
+            document.addEventListener('copy', e => e.preventDefault());
+            document.addEventListener('cut', e => e.preventDefault());
+            document.addEventListener('paste', e => e.preventDefault());
+            document.addEventListener('selectstart', e => e.preventDefault());
+            
+            document.addEventListener('keydown', e => {
+                if (
+                    (e.ctrlKey || e.metaKey) && 
+                    ['c', 'x', 'a', 'u', 's'].includes(e.key.toLowerCase())
+                ) {
+                    e.preventDefault();
+                }
+                if (e.key === 'F12' || 
+                    (e.ctrlKey && e.shiftKey && e.key === 'I')) {
+                    e.preventDefault();
+                }
+            });
+        }
+
+        function renderLectures() {
+            const grid = document.getElementById('lectureGrid');
+            grid.innerHTML = lectures.map(lecture => `
+                <div class="lecture-card" onclick="startQuiz(${lecture.id})">
+                    <div class="lecture-icon">${lecture.icon}</div>
+                    <div class="lecture-number">المحاضرة ${lecture.id}</div>
+                    <div class="lecture-title">${lecture.title}</div>
+                </div>
+            `).join('');
+        }
+
+        function startQuiz(lectureId) {
+            currentLecture = lectures.find(l => l.id === lectureId);
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            
+            document.getElementById('lectureSelection').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('quizTitle').textContent = currentLecture.title;
+            
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const question = currentLecture.questions[currentQuestionIndex];
+            const questionSection = document.getElementById('questionSection');
+            
+            const progress = ((currentQuestionIndex + 1) / currentLecture.questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('questionCounter').textContent = 
+                `السؤال ${currentQuestionIndex + 1} من ${currentLecture.questions.length}`;
+            
+            showTranslation = false;
+            
+            questionSection.innerHTML = `
+                <div class="question-header">
+                    <div class="question-text">${question.question}</div>
+                    <button class="translate-btn" onclick="toggleTranslation()">🔤 ترجمة</button>
+                </div>
+                <div id="translationContainer"></div>
+                <div class="options-container">
+                    ${question.options.map((option, index) => `
+                        <button class="option-btn" onclick="selectAnswer(${index})">${option}</button>
+                    `).join('')}
+                </div>
+                <div id="feedbackContainer"></div>
+            `;
+        }
+
+        function toggleTranslation() {
+            showTranslation = !showTranslation;
+            const container = document.getElementById('translationContainer');
+            const question = currentLecture.questions[currentQuestionIndex];
+            
+            if (showTranslation) {
+                container.innerHTML = `<div class="translation">${question.translation}</div>`;
+            } else {
+                container.innerHTML = '';
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            const question = currentLecture.questions[currentQuestionIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const feedbackContainer = document.getElementById('feedbackContainer');
+            
+            buttons.forEach((btn, index) => {
+                btn.disabled = true;
+                if (index === question.correct) {
+                    btn.classList.add('correct');
+                }
+                if (index === selectedIndex && index !== question.correct) {
+                    btn.classList.add('incorrect');
+                }
+            });
+            
+            const isCorrect = selectedIndex === question.correct;
+            
+            if (isCorrect) {
+                score++;
+                setTimeout(() => {
+                    nextQuestion();
+                }, 800);
+            } else {
+                feedbackContainer.innerHTML = `
+                    <div class="feedback-box error">
+                        ${question.explanation}
+                    </div>
+                    <button class="next-btn" onclick="nextQuestion()">التالي</button>
+                `;
+            }
+            
+            userAnswers.push({
+                question: question.question,
+                userAnswer: question.options[selectedIndex],
+                correctAnswer: question.options[question.correct],
+                isCorrect: isCorrect
+            });
+        }
+
+        function nextQuestion() {
+            currentQuestionIndex++;
+            
+            if (currentQuestionIndex < currentLecture.questions.length) {
+                renderQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function animateValue(element, start, end, duration) {
+            const range = end - start;
+            const startTime = performance.now();
+            
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = Math.floor(start + range * easeOutQuart);
+                
+                element.textContent = current;
+                
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            
+            requestAnimationFrame(update);
+        }
+
+        function showResults() {
+            document.getElementById('quizSection').classList.add('hidden');
+            document.getElementById('resultsSection').classList.remove('hidden');
+            
+            const totalQuestions = currentLecture.questions.length;
+            const wrongAnswers = totalQuestions - score;
+            const percentage = (score / totalQuestions) * 100;
+            
+            const scoreElement = document.getElementById('finalScore');
+            const messageElement = document.getElementById('resultsMessage');
+            const badgeElement = document.getElementById('performanceBadge');
+            const progressRing = document.getElementById('progressRing');
+            
+            animateValue(document.getElementById('correctAnswers'), 0, score, 1500);
+            animateValue(document.getElementById('wrongAnswers'), 0, wrongAnswers, 1500);
+            animateValue(document.getElementById('totalQuestions'), 0, totalQuestions, 1500);
+            
+            let currentPercentage = 0;
+            const percentageInterval = setInterval(() => {
+                currentPercentage += 1;
+                scoreElement.textContent = `${currentPercentage}%`;
+                
+                if (currentPercentage >= percentage) {
+                    clearInterval(percentageInterval);
+                    scoreElement.textContent = `${percentage.toFixed(0)}%`;
+                }
+            }, 20);
+            
+            const circumference = 2 * Math.PI * 85;
+            const offset = circumference - (percentage / 100) * circumference;
+            
+            setTimeout(() => {
+                progressRing.style.strokeDashoffset = offset;
+            }, 100);
+            
+            if (percentage < 50) {
+                scoreElement.className = 'results-score fail';
+                progressRing.className = 'progress-ring fail';
+                badgeElement.className = 'performance-badge badge-fail';
+                badgeElement.textContent = '❌ راسب';
+                messageElement.textContent = 'حاول مرة أخرى! التعلم يحتاج للممارسة المستمرة 💪';
+            } else if (percentage < 90) {
+                scoreElement.className = 'results-score pass';
+                progressRing.className = 'progress-ring pass';
+                badgeElement.className = 'performance-badge badge-pass';
+                badgeElement.textContent = '✅ ناجح';
+                messageElement.textContent = 'أحسنت! أداء جيد، واصل التقدم 👏';
+            } else {
+                scoreElement.className = 'results-score excellent';
+                progressRing.className = 'progress-ring excellent';
+                badgeElement.className = 'performance-badge badge-excellent';
+                badgeElement.textContent = '🌟 متفوق';
+                messageElement.textContent = 'ممتاز! أداء رائع ومتميز 🌟';
+                createConfetti();
+            }
+        }
+
+        function reviewQuiz() {
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.classList.toggle('hidden');
+            
+            if (!reviewContainer.classList.contains('hidden')) {
+                reviewContainer.innerHTML = userAnswers.map((answer, index) => `
+                    <div class="review-question">
+                        <div class="review-question-text">Question ${index + 1}: ${answer.question}</div>
+                        ${!answer.isCorrect ? `<div class="review-answer user">Your answer: ${answer.userAnswer}</div>` : ''}
+                        <div class="review-answer correct">Correct answer: ${answer.correctAnswer}</div>
+                    </div>
+                `).join('');
+                
+                document.getElementById('reviewBtn').textContent = 'إخفاء المراجعة';
+            } else {
+                document.getElementById('reviewBtn').textContent = 'مراجعة الاختبار';
+            }
+        }
+
+        function backToLectures() {
+            document.getElementById('resultsSection').classList.add('hidden');
+            document.getElementById('lectureSelection').classList.remove('hidden');
+            
+            const canvas = document.getElementById('confettiCanvas');
+            if (canvas) canvas.remove();
+        }
+
+        function toggleTheme() {
+            isDarkMode = !isDarkMode;
+            const app = document.getElementById('app');
+            const themeBtn = document.getElementById('themeToggle');
+            
+            if (isDarkMode) {
+                app.classList.remove('light-mode');
+                app.classList.add('dark-mode');
+                themeBtn.textContent = '🌙';
+            } else {
+                app.classList.remove('dark-mode');
+                app.classList.add('light-mode');
+                themeBtn.textContent = '☀️';
+            }
+        }
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen();
+            } else {
+                document.exitFullscreen();
+            }
+        }
+
+        function createConfetti() {
+            const canvas = document.createElement('canvas');
+            canvas.id = 'confettiCanvas';
+            canvas.className = 'confetti-canvas';
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            document.body.appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            const particles = [];
+            
+            for (let i = 0; i < 150; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 6 + 4,
+                    d: Math.random() * 150,
+                    color: `hsl(${Math.random() * 360}, 70%, 60%)`,
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngleIncremental: Math.random() * 0.07 + 0.05,
+                    tiltAngle: 0
+                });
+            }
+            
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                particles.forEach((p, i) => {
+                    ctx.beginPath();
+                    ctx.lineWidth = p.r / 2;
+                    ctx.strokeStyle = p.color;
+                    ctx.moveTo(p.x + p.tilt + p.r, p.y);
+                    ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r);
+                    ctx.stroke();
+                    
+                    p.tiltAngle += p.tiltAngleIncremental;
+                    p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+                    p.tilt = Math.sin(p.tiltAngle - i / 3) * 15;
+                    
+                    if (p.y > canvas.height) {
+                        particles[i] = {
+                            ...p,
+                            x: Math.random() * canvas.width,
+                            y: -30
+                        };
+                    }
+                });
+                
+                requestAnimationFrame(draw);
+            }
+            
+            draw();
+            
+            setTimeout(() => {
+                canvas.remove();
+            }, 5000);
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+        document.getElementById('fullscreenToggle').addEventListener('click', toggleFullscreen);
+        document.getElementById('reviewBtn').addEventListener('click', reviewQuiz);
+        document.getElementById('backToLectures').addEventListener('click', backToLectures);
+
+        async function onConfigChange(config) {
+            document.getElementById('platformTitle').textContent = config.platform_title || defaultConfig.platform_title;
+            document.getElementById('subjectName').textContent = config.subject_name || defaultConfig.subject_name;
+            document.getElementById('studentName').textContent = config.student_name || defaultConfig.student_name;
+        }
+
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities: (config) => ({
+                    recolorables: [],
+                    borderables: [],
+                    fontEditable: undefined,
+                    fontSizeable: undefined
+                }),
+                mapToEditPanelValues: (config) => new Map([
+                    ["platform_title", config.platform_title || defaultConfig.platform_title],
+                    ["subject_name", config.subject_name || defaultConfig.subject_name],
+                    ["student_name", config.student_name || defaultConfig.student_name]
+                ])
+            });
+        }
+
+        preventCopyPaste();
+        renderLectures();
+        onConfigChange(defaultConfig);
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9b0af221946426ad',t:'MTc2NjE4OTczMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
